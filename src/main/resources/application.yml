@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: data-pipeline-be
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pipeline}
+    username: ${DB_USERNAME:pipeline}
+    password: ${DB_PASSWORD:pipeline}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8081
+  error:
+    include-stacktrace: never
+    include-message: always
+
+google:
+  credentials-path: ${GOOGLE_CREDENTIALS_PATH:/Users/thuatpc/Desktop/CodeByMe/DataPipeline/data-pipeline-be/mini-data-platform-505515-1366cc3de02d.json}
+  drive:
+    folder-id: ${GOOGLE_DRIVE_FOLDER_ID:1TT_oM8a99FPsYrolpH1u-UfI1xctq1pl}
+  sheets:
+    customer-range: ${GOOGLE_SHEETS_CUSTOMER_RANGE:customers!A:G}
