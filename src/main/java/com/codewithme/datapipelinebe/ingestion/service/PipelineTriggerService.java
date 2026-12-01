@@ -1,6 +1,5 @@
-package com.codewithme.datapipelinebe.runner;
+package com.codewithme.datapipelinebe.ingestion.service;
 
-import com.codewithme.datapipelinebe.ingestion.service.CustomerRawIngestionService;
 import com.codewithme.datapipelinebe.ingestion.transform.CustomerTransformer;
 import com.codewithme.datapipelinebe.ingestion.validation.CustomerRecordBatchValidator;
 import com.codewithme.datapipelinebe.ingestion.validation.RejectedRecord;
@@ -17,15 +16,16 @@ import com.codewithme.datapipelinebe.source.GoogleSheetsSource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-@Component
+@Service
 @RequiredArgsConstructor
 @Slf4j
-public class GoogleDriveRunner implements CommandLineRunner {
+public class PipelineTriggerService {
 
     private static final String ERROR_INVALID_SCHEMA = "INVALID_SCHEMA";
     private static final String ERROR_SOURCE_READ_ERROR = "SOURCE_READ_ERROR";
@@ -43,10 +43,11 @@ public class GoogleDriveRunner implements CommandLineRunner {
     @Value("${google.drive.folder-id}")
     private String folderId;
 
-    @Override
-    public void run(String... args) throws Exception {
+    public List<PipelineRunEntity> runIngestion() throws IOException {
 
         var files = driveSource.listCustomerSheets(folderId);
+
+        List<PipelineRunEntity> runs = new ArrayList<>();
 
         int totalValid = 0;
         int totalRejected = 0;
@@ -123,8 +124,12 @@ public class GoogleDriveRunner implements CommandLineRunner {
                 log.error("- {} [{}]: failed to ingest: {}", file.getName(), file.getId(), e.getMessage());
                 pipelineRunService.fail(run, ERROR_UNKNOWN, e.getMessage());
             }
+
+            runs.add(run);
         }
 
         log.info("Ingestion complete: {} valid, {} rejected", totalValid, totalRejected);
+
+        return runs;
     }
 }
