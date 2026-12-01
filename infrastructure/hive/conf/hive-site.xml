@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- Metastore lưu metadata trong Postgres (DB metastore_db) -->
+  <property><name>javax.jdo.option.ConnectionDriverName</name><value>org.postgresql.Driver</value></property>
+  <property><name>javax.jdo.option.ConnectionURL</name><value>jdbc:postgresql://postgres:5432/${env.METASTORE_DB}</value></property>
+  <property><name>javax.jdo.option.ConnectionUserName</name><value>${env.POSTGRES_USER}</value></property>
+  <property><name>javax.jdo.option.ConnectionPassword</name><value>${env.POSTGRES_PASSWORD}</value></property>
+
+  <property><name>hive.metastore.warehouse.dir</name><value>s3a://lakehouse/warehouse/</value></property>
+  <property><name>metastore.warehouse.dir</name><value>s3a://lakehouse/warehouse/</value></property>
+
+  <!-- MinIO qua S3A -->
+  <property><name>fs.s3a.endpoint</name><value>http://minio:9000</value></property>
+  <property><name>fs.s3a.access.key</name><value>${env.MINIO_ROOT_USER}</value></property>
+  <property><name>fs.s3a.secret.key</name><value>${env.MINIO_ROOT_PASSWORD}</value></property>
+  <property><name>fs.s3a.path.style.access</name><value>true</value></property>
+  <property><name>fs.s3a.connection.ssl.enabled</name><value>false</value></property>
+  <property><name>fs.s3a.impl</name><value>org.apache.hadoop.fs.s3a.S3AFileSystem</value></property>
+</configuration>
