@@ -119,6 +119,6 @@ Kết quả tra được ngay qua các API còn lại ở mục 5.
 - **Không có scheduler**: chỉ trigger thủ công qua `POST /api/pipeline-runs/trigger`, không có lịch chạy tự động định kỳ.
 - **Không idempotent**: chạy lại cùng một sheet sẽ insert trùng — không có unique constraint theo `external_customer_id`, không có upsert/dedup.
 - **Không có migration tool**: `ddl-auto: update` tự sinh schema, rủi ro khi lên production hoặc khi nhiều instance cùng khởi động.
-- **Thiếu test coverage**: chỉ có test smoke mặc định của Spring Boot (`DataPipelineBeApplicationTests`), chưa có test cho validation, transform, hay ingestion.
+- **Test coverage còn mỏng**: đã có unit test cho validation, transform, ingestion và `PipelineTriggerService`/`PipelineRunController`; chưa có integration test với Postgres hoặc Google API thật.
 - **`SheetContent` record chưa được dùng**: định nghĩa ở `ingestion/raw/SheetContent.java` nhưng không có chỗ nào khởi tạo/tham chiếu.
 - **Danh sách quốc gia hợp lệ phụ thuộc JVM**: dùng `Locale.getISOCountries()` runtime, không phải danh sách do team kiểm soát — có thể đổi giữa các phiên bản JDK.

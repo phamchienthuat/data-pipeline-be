@@ -320,7 +320,7 @@ Hướng xử lý:
 
 ## 9. Nợ kỹ thuật
 
-Các nợ của Phase 1 (không có scheduler, không idempotent, không có migration tool, thiếu test coverage, `SheetContent` chưa dùng, danh sách quốc gia phụ thuộc JVM) được liệt kê đầy đủ ở [`phase-1.md`](phase-1.md#8-hạn-chế--nợ-kỹ-thuật-đã-biết) mục 8. Nhiều mục trong số đó là tiền đề của Giai đoạn 1 ở tài liệu này (S2, S3, S8).
+Các nợ của Phase 1 (không có scheduler, không idempotent, không có migration tool, test coverage còn mỏng, `SheetContent` chưa dùng, danh sách quốc gia phụ thuộc JVM) được liệt kê đầy đủ ở [`phase-1.md`](phase-1.md#8-hạn-chế--nợ-kỹ-thuật-đã-biết) mục 8. Nhiều mục trong số đó là tiền đề của Giai đoạn 1 ở tài liệu này (S3, S8).
 
 Nợ bổ sung từ hạ tầng dựng sớm:
 
