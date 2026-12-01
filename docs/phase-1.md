@@ -20,7 +20,7 @@ POST /api/pipeline-runs/trigger (PipelineRunController → PipelineTriggerServic
   │
   └─ Với mỗi file:
        ├─ 2. PipelineRunService.start(...)         → tạo PipelineRunEntity, status=RUNNING
-       ├─ 3. GoogleSheetsSource.read(fileId, "customers!A:G")
+       ├─ 3. GoogleSheetsSource.read(fileId, customerRange)
        │        → đọc raw rows (List<List<Object>>) từ sheet
        ├─ 4. CustomerRawIngestionService.ingest(...)
        │        → validate header (CustomerSchemaValidator), map từng row → CustomerRawRecord
@@ -48,7 +48,7 @@ Header dòng đầu tiên phải khớp **chính xác thứ tự** (`CustomerSch
 customer_id | full_name | email | phone | country | date_of_birth | created_at
 ```
 
-Range đọc từ sheet luôn là tab/range `customers!A:G` (xem [mục 8](#8-hạn-chế--nợ-kỹ-thuật-đã-biết)).
+Range đọc từ sheet lấy từ `google.sheets.customer-range` (mặc định `customers!A:G`).
 
 ### Quy tắc validate từng field (`CustomerRecordValidator`)
 
@@ -96,7 +96,7 @@ Lỗi trả về dạng `{timestamp, status, message}` qua `ApiExceptionHandler`
 | `server.port` | — | `8081` | |
 | `google.credentials-path` | `GOOGLE_CREDENTIALS_PATH` | đường dẫn tuyệt đối trên máy dev gốc | **Bắt buộc set khi chạy máy khác/CI**, service account JSON, scope `drive.readonly` + `spreadsheets.readonly` |
 | `google.drive.folder-id` | `GOOGLE_DRIVE_FOLDER_ID` | folder id dev mặc định | Thư mục Drive chứa các sheet khách hàng |
-| `google.sheets.customer-range` | `GOOGLE_SHEETS_CUSTOMER_RANGE` | `customers!A:G` | Khai báo nhưng **không được code sử dụng** — xem mục 8 |
+| `google.sheets.customer-range` | `GOOGLE_SHEETS_CUSTOMER_RANGE` | `customers!A:G` | Range tab/cột đọc từ mỗi sheet, được `PipelineTriggerService` sử dụng |
 
 ## 7. Chạy local
 
@@ -117,7 +117,6 @@ Kết quả tra được ngay qua các API còn lại ở mục 5.
 ## 8. Hạn chế / nợ kỹ thuật đã biết
 
 - **Không có scheduler**: chỉ trigger thủ công qua `POST /api/pipeline-runs/trigger`, không có lịch chạy tự động định kỳ.
-- **`google.sheets.customer-range` là dead config**: `PipelineTriggerService` hardcode literal `"customers!A:G"` thay vì đọc từ property này.
 - **Không idempotent**: chạy lại cùng một sheet sẽ insert trùng — không có unique constraint theo `external_customer_id`, không có upsert/dedup.
 - **Không có migration tool**: `ddl-auto: update` tự sinh schema, rủi ro khi lên production hoặc khi nhiều instance cùng khởi động.
 - **Thiếu test coverage**: chỉ có test smoke mặc định của Spring Boot (`DataPipelineBeApplicationTests`), chưa có test cho validation, transform, hay ingestion.

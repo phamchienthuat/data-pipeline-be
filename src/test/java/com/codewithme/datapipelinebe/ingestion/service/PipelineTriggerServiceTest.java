@@ -85,6 +85,7 @@ class PipelineTriggerServiceTest {
         );
 
         ReflectionTestUtils.setField(service, "folderId", FOLDER_ID);
+        ReflectionTestUtils.setField(service, "customerRange", RANGE);
     }
 
     @Test

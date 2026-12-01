@@ -43,6 +43,9 @@ public class PipelineTriggerService {
     @Value("${google.drive.folder-id}")
     private String folderId;
 
+    @Value("${google.sheets.customer-range}")
+    private String customerRange;
+
     public List<PipelineRunEntity> runIngestion() throws IOException {
 
         var files = driveSource.listCustomerSheets(folderId);
@@ -59,7 +62,7 @@ public class PipelineTriggerService {
             try {
                 var rows = sheetsSource.read(
                         file.getId(),
-                        "customers!A:G"
+                        customerRange
                 );
 
                 var rawRecords = ingestionService.ingest(
